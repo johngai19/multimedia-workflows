@@ -1,0 +1,10 @@
+{
+ "kind": "queue",
+ "chapter": 18,
+ "title": "批量队列参数",
+ "retry": 3,
+ "timeout_seconds": 600,
+ "dedup": true,
+ "resume_from_row": true,
+ "notes": "队列实现见 multimedia_workflows/queue.py，失败任务保留输入与参数记录。"
+}

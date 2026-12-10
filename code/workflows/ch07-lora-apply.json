@@ -1,0 +1,117 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "widgets_values": [
+    "sd_xl_base_1.0.safetensors"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "LoraLoader",
+   "widgets_values": [
+    "shortline-brand.safetensors",
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "widgets_values": [
+    "a quiet teahouse at dusk, warm lamplight, photorealistic"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "CLIPTextEncode",
+   "widgets_values": [
+    "blurry, watermark, distorted hands"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "EmptyLatentImage",
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "type": "KSampler",
+   "widgets_values": [
+    42,
+    "fixed",
+    28,
+    7.0,
+    "euler",
+    "normal"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "widgets_values": [
+    "shortline-hero-lora"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0,
+   6,
+   0
+  ],
+  [
+   3,
+   3,
+   0,
+   6,
+   1
+  ],
+  [
+   4,
+   4,
+   0,
+   6,
+   2
+  ],
+  [
+   5,
+   5,
+   0,
+   6,
+   3
+  ],
+  [
+   6,
+   6,
+   0,
+   7,
+   0
+  ],
+  [
+   7,
+   7,
+   0,
+   8,
+   0
+  ]
+ ]
+}

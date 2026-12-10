@@ -1,0 +1,6 @@
+work/venv/
+__pycache__/
+*.pyc
+*.resp.json
+*.url.bin
+.DS_Store

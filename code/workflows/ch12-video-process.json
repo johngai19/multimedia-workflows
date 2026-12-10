@@ -1,0 +1,21 @@
+{
+ "kind": "ffmpeg-pipeline",
+ "chapter": 12,
+ "title": "视频处理与合成参数",
+ "steps": [
+  "interpolate to 30 fps",
+  "upscale to 1920x1080",
+  "transcode h264 crf 18",
+  "burn subtitles",
+  "loudnorm to -14 LUFS",
+  "faststart"
+ ],
+ "target": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "codec": "h264",
+  "crf": 18,
+  "loudness_lufs": -14
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "delivery-package",
+ "chapter": 23,
+ "title": "批量生产与交付包",
+ "contents": [
+  "film.mp4",
+  "cover.png",
+  "subtitles.srt",
+  "params.json",
+  "qc-sheet.md",
+  "cost-record.json"
+ ],
+ "notes": "缺任何一项，交付包就不完整，缺项先标出来再补。"
+}

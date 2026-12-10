@@ -1,0 +1,16 @@
+{
+ "kind": "tts-batch",
+ "chapter": 14,
+ "title": "配音批次参数",
+ "engines": [
+  "edge-tts",
+  "kokoro"
+ ],
+ "voice_registry": "code/runs-colab/ch14-tts.ipynb readings table",
+ "text_source": "chapters/ch13 script lines",
+ "output": {
+  "format": "wav",
+  "sample_rate": 24000
+ },
+ "notes": "声线先登记再录制，同一本书只用登记的声线。"
+}

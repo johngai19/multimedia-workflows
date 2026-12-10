@@ -1,0 +1,14 @@
+{
+ "kind": "project-pipeline",
+ "chapter": 22,
+ "title": "完整项目生产线",
+ "stages": [
+  "image",
+  "video",
+  "audio",
+  "assemble",
+  "qc",
+  "deliver"
+ ],
+ "handover": "每阶段输出附交接清单：文件名、哈希值、参数版本、执行时间。"
+}

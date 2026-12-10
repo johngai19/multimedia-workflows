@@ -1,0 +1,15 @@
+{
+ "kind": "asset-register",
+ "chapter": 21,
+ "title": "资产登记模板",
+ "fields": [
+  "name",
+  "kind",
+  "version",
+  "sha256",
+  "source",
+  "license",
+  "used_in_chapters"
+ ],
+ "notes": "七项缺一则登记不完整，许可不清先按不能商用处理。"
+}

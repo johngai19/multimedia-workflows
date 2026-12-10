@@ -1,0 +1,66 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "widgets_values": [
+    "shortline-hero-20261211-0001.png"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "UpscaleModelLoader",
+   "widgets_values": [
+    "RealESRGAN_x4plus.pth"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "ImageUpscaleWithModel"
+  },
+  {
+   "id": 4,
+   "type": "FaceDetailer",
+   "widgets_values": [
+    512
+   ]
+  },
+  {
+   "id": 5,
+   "type": "SaveImage",
+   "widgets_values": [
+    "shortline-hero-restored"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   1
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   0
+  ]
+ ]
+}

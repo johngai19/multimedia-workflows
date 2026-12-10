@@ -1,0 +1,20 @@
+{
+ "kind": "ffmpeg-assemble",
+ "chapter": 17,
+ "title": "端到端装配参数",
+ "steps": [
+  "concat clips",
+  "mix master bus",
+  "burn subtitles",
+  "loudnorm to -14 LUFS",
+  "faststart",
+  "write delivery package"
+ ],
+ "target": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "codec": "h264",
+  "crf": 18
+ }
+}

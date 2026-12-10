@@ -1,0 +1,11 @@
+gradio==6.33.0
+edge-tts==7.4.2
+kokoro==0.9.4
+soundfile==0.14.0
+librosa==1.0.1
+basicsr==1.4.2
+facexlib==0.3.0
+imageio-ffmpeg==0.8.2
+pydub==0.25.1
+diffusers==0.43.0
+torch==2.15.0

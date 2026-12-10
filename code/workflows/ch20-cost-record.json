@@ -1,0 +1,18 @@
+{
+ "kind": "cost-record",
+ "chapter": 20,
+ "title": "成本记录模板",
+ "levels": [
+  "per_image",
+  "per_minute",
+  "per_film"
+ ],
+ "fields": [
+  "task",
+  "level",
+  "amount",
+  "unit",
+  "date"
+ ],
+ "notes": "三级口径分别记录，不混在一起算。"
+}

@@ -1,0 +1,57 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "widgets_values": [
+    "shortline-hero-20261211-0001.png"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "ImageToVideo",
+   "widgets_values": [
+    5.0,
+    24
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VideoCombine",
+   "widgets_values": [
+    24,
+    "h264"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "SaveVideo",
+   "widgets_values": [
+    "shortline-clip-001"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0
+  ]
+ ]
+}

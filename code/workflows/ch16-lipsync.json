@@ -1,0 +1,12 @@
+{
+ "kind": "lipsync",
+ "chapter": 16,
+ "title": "音画同步与对口型参数",
+ "steps": [
+  "align timeline",
+  "run lip-sync",
+  "spot-check 10 seconds",
+  "re-render on drift"
+ ],
+ "check": "口型漂移超过 3 帧即重跑对口型，不进装配。"
+}

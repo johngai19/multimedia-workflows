@@ -1,0 +1,22 @@
+{
+ "kind": "pipeline",
+ "chapter": 13,
+ "title": "短视频成片全流程",
+ "stages": [
+  "image",
+  "upscale",
+  "video",
+  "voice",
+  "assemble",
+  "qc",
+  "deliver"
+ ],
+ "deliverables": [
+  "film.mp4",
+  "cover.png",
+  "subtitles.srt",
+  "params.json",
+  "qc-sheet.md"
+ ],
+ "notes": "各阶段输出按第 1 章四段结构命名，哈希值进资产登记。"
+}

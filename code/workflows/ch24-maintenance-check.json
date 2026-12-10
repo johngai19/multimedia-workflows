@@ -1,0 +1,14 @@
+{
+ "kind": "maintenance-check",
+ "chapter": 24,
+ "title": "故障排查与维护检查",
+ "items": [
+  "model versions vs registry",
+  "node package versions",
+  "queue backlog",
+  "disk usage",
+  "stale workflows in archive"
+ ],
+ "review_cycle": "quarterly",
+ "notes": "维护手册四项齐全：版本、负责人、复核周期、故障记录。"
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "ffmpeg-audio",
+ "chapter": 15,
+ "title": "音频处理参数",
+ "steps": [
+  "denoise",
+  "trim silence",
+  "loudnorm to -14 LUFS",
+  "mix to stereo master bus"
+ ],
+ "target": {
+  "loudness_lufs": -14,
+  "sample_rate": 48000,
+  "channels": 2
+ }
+}

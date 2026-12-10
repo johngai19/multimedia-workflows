@@ -1,0 +1,18 @@
+{
+ "kind": "qc-checklist",
+ "chapter": 19,
+ "title": "质检清单",
+ "sample_rate": 0.1,
+ "defect_ids_from": "D001",
+ "items": [
+  "resolution",
+  "framing",
+  "text legibility",
+  "audio loudness",
+  "lip-sync drift",
+  "subtitle timing",
+  "file naming",
+  "delivery package completeness"
+ ],
+ "notes": "抽检样本覆盖不同种类词，抽检单随交付包交出。"
+}

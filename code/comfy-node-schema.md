@@ -74,6 +74,18 @@
 - 可选输入：—
 - 输出槽位：0=MODEL
 
+## ModelPatchLoader
+- 来源：本体 nodes_model_patch.py
+- 必填输入：name:COMBO
+- 可选输入：—
+- 输出槽位：0=MODEL_PATCH
+
+## QwenImageDiffsynthControlnet
+- 来源：本体 nodes_model_patch.py
+- 必填输入：model:MODEL、model_patch:MODEL_PATCH、vae:VAE、image:IMAGE、strength:FLOAT
+- 可选输入：mask:MASK、start_percent:FLOAT、end_percent:FLOAT
+- 输出槽位：0=MODEL
+
 ## UnetLoaderGGUF
 - 来源：ComfyUI-GGUF nodes.py
 - 必填输入：unet_name:COMBO
@@ -178,6 +190,7 @@
 
 ## 备注
 
+- C03 自 2026-12-12 改走 Fun ControlNet 原生补丁路线：ModelPatchLoader（name 取 models/model_patches 的文件名清单）加载 Qwen-Image-2.1-Fun-Controlnet-Union 检查点——本体按 state dict 键名 `control_img_in.weight`＋`control_blocks.0.img_mlp.out.weight` 识别该检查点并构建 QwenImage21FunControl；QwenImageDiffsynthControlnet 把补丁打到 model 上、输出打过补丁的 MODEL（槽位 0），KSampler 的 model 改接它，正负条件不经控制节点。strength 在该节点为必填（default 1.0），start_percent／end_percent／mask 为 optional（advanced）。第一代路线的 ControlNetLoader／ControlNetApplyAdvanced 两节保留在表内作存档，C03 图已不再引用。
 - LTXVImgToVideo 输出：0=positive CONDITIONING、1=negative CONDITIONING、2=LATENT。第五程原图把槽位 1 误接 LTXVScheduler.latent 与 SamplerCustomAdvanced.latent_image，已修正为槽位 2；strength 补节点默认值 1.0。
 - MiniMaxH3ImageToVideo 输出：0=CONDITIONING、1=LATENT；H3 图原接线经校验无误。
 - SaveVideo 的 codec 是 hidden optional 输入（format 动态组合的子项），传 `codec: "h264"` 合法。

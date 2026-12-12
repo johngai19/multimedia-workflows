@@ -13,7 +13,10 @@
 模式表来源（一手，2026-12-12 提取）：
   - ComfyUI 本体提交 35415aed11de69d5aee991790e29648e3dabfacd
     （notebook 环境准备格克隆 master 的实际提交，第三/五程归档登记；
-    节点定义取自该提交的 nodes.py 与 comfy_extras/nodes_*.py 源码）。
+    节点定义取自该提交的 nodes.py 与 comfy_extras/nodes_*.py 源码；
+    ModelPatchLoader 与 QwenImageDiffsynthControlnet 取自该提交的
+    comfy_extras/nodes_model_patch.py，2026-12-12 C03 改走 Fun
+    ControlNet 原生补丁路线时补入）。
   - ComfyUI-GGUF 提交 6ea2651e7df66d7585f6ffee804b20e92fb38b8a（nodes.py）。
   - TextEncodeQwenImage21 取自 Drive 导出包 workflow/nodes_qwen.py
     （环境准备格装入 custom_nodes 的同一文件）。
@@ -89,6 +92,19 @@ SCHEMA = {
         "required": {"model": "MODEL", "lora_name": "COMBO",
                      "strength_model": "FLOAT"},
         "optional": {},
+        "outputs": ["MODEL"]},
+    # ---- comfy_extras/nodes_model_patch.py（V1 INPUT_TYPES） ----
+    "ModelPatchLoader": {
+        "required": {"name": "COMBO"},
+        "optional": {},
+        "outputs": ["MODEL_PATCH"]},
+    "QwenImageDiffsynthControlnet": {
+        # strength 在 required 内（default 1.0）；start/end_percent 与
+        # mask 在 optional 内（advanced），C03 图显式给 start/end。
+        "required": {"model": "MODEL", "model_patch": "MODEL_PATCH",
+                     "vae": "VAE", "image": "IMAGE", "strength": "FLOAT"},
+        "optional": {"mask": "MASK", "start_percent": "FLOAT",
+                     "end_percent": "FLOAT"},
         "outputs": ["MODEL"]},
     # ---- ComfyUI-GGUF nodes.py ----
     "UnetLoaderGGUF": {
@@ -187,7 +203,7 @@ SCHEMA = {
 
 SOCKET_TYPES = {"MODEL", "CLIP", "VAE", "CONDITIONING", "LATENT", "IMAGE",
                 "MASK", "NOISE", "GUIDER", "SAMPLER", "SIGMAS",
-                "CONTROL_NET", "AUDIO", "VIDEO"}
+                "CONTROL_NET", "MODEL_PATCH", "AUDIO", "VIDEO"}
 
 
 def _is_link(v):
@@ -259,20 +275,20 @@ def collect_graphs():
     q21 = build_q21("p", "n", 42, 25, 1.0, "euler", "simple",
                     1024, 1024, "stub")
 
-    # C03：在 q21 图上加 ControlNet 三节点并改接 KSampler 的正负条件
-    # （与 gen_notebooks7.py C03_MAIN 的改图代码逐行对应）。
+    # C03：在 q21 图上加 Fun 补丁三节点并改接 KSampler 的 model
+    # （与 gen_notebooks7.py C03_MAIN 的改图代码逐行对应；补丁路线
+    # 不动正负条件）。
     c03 = copy.deepcopy(q21)
-    c03["9"] = {"class_type": "ControlNetLoader",
-                "inputs": {"control_net_name": "stub.safetensors"}}
+    c03["9"] = {"class_type": "ModelPatchLoader",
+                "inputs": {"name": "stub.safetensors"}}
     c03["11"] = {"class_type": "LoadImage",
                  "inputs": {"image": "c03_control_canny.png"}}
-    c03["10"] = {"class_type": "ControlNetApplyAdvanced",
-                 "inputs": {"positive": ["4", 0], "negative": ["4", 1],
-                            "control_net": ["9", 0], "image": ["11", 0],
-                            "vae": ["3", 0], "strength": 0.7,
-                            "start_percent": 0.0, "end_percent": 0.8}}
-    c03["6"]["inputs"]["positive"] = ["10", 0]
-    c03["6"]["inputs"]["negative"] = ["10", 1]
+    c03["10"] = {"class_type": "QwenImageDiffsynthControlnet",
+                 "inputs": {"model": ["1", 0], "model_patch": ["9", 0],
+                            "vae": ["3", 0], "image": ["11", 0],
+                            "strength": 0.7, "start_percent": 0.0,
+                            "end_percent": 0.8}}
+    c03["6"]["inputs"]["model"] = ["10", 0]
 
     # C05 评估图：q21 图加 LoraLoaderModelOnly 并改接 KSampler 的 model
     # （与 C05 评估段 render() 的改图代码对应）。
